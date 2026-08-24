@@ -1,5 +1,0 @@
-[
-    {"name": "ali", "score": 4, "reason": "alpha", "status": "good"},
-    {"name": "ahamd", "score": 2, "reason": "beta", "status": "needs attention"},
-    {"name": "reza", "score": 1, "reason": "delta", "status": "needs attention"}
-]
