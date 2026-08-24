@@ -28,7 +28,7 @@ def get_form(requests):
 
 def report(requests):
     # entry = MoodEntry.objects.all()
-    entry = MoodEntry.objects.filter(score__gte=3)
+    entry = MoodEntry.objects.filter(score__gt=3)
 
     return render(
         requests,
