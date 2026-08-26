@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from django.http import HttpResponse
+from django.contrib.auth.decorators import login_required
 
 from checkins.models import MoodEntry
 from checkins.forms import MoodEntryForm
@@ -26,9 +27,11 @@ def get_form(requests):
     )
 
 
+@login_required
 def report(requests):
     # entry = MoodEntry.objects.all()
-    entry = MoodEntry.objects.filter(score__gt=3)
+    print(requests.user, requests.user.is_staff)
+    entry = MoodEntry.objects.filter(user=requests.user)
 
     return render(
         requests,
