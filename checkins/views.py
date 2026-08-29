@@ -10,12 +10,15 @@ def home(requests):
     return render(requests, "checkins/home.html")
 
 
+@login_required
 def get_form(requests):
     if requests.method == 'POST':
         my_form = MoodEntryForm(requests.POST)
-        print(my_form)
         if my_form.is_valid():
-            my_form.save()
+            entry = my_form.save(commit=False)
+            entry.user = requests.user 
+            entry_2 = entry.save()
+
             return HttpResponse("add success!")
     else:
         my_form = MoodEntryForm()
@@ -23,7 +26,7 @@ def get_form(requests):
     return render(
         requests,
         "checkins/entry_form.html",
-        {"django_form": my_form}
+        {"form": my_form}
     )
 
 
